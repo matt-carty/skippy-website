@@ -2,19 +2,17 @@
 import Layout from '~/layouts/PageLayout.astro';
 import { LINE_OA_URL } from '~/navigation';
 
-const year = new Date().getFullYear();
-
 const metadata = {
   title: 'クラス・スケジュール',
   description:
-    'スキッピー英会話のクラス紹介と週間スケジュール。ウォンバット（4〜7歳・募集中）、ビルビー、クォッカ、エキドナ（英会話×英検）。レッスン45分＋前後15分の英語フリータイム。',
+    'スキッピー英会話のクラス紹介と週間スケジュール。2027年4月開講のクッカバラ（3〜5歳・体験のお問い合わせ受付中）、ウォンバット（6〜8歳）、ビルビー、クォッカ、エキドナ（英会話×英検）。レッスン45分＋前後15分の英語フリータイム。',
 };
 
 const schedule = [
   { day: '火曜日', slots: [{ time: '17:00–17:45', name: 'Quokka クォッカ' }, { time: '18:00–19:00', name: 'Echidna エキドナ（英会話×英検）' }] },
-  { day: '水曜日', slots: [{ time: '18:00–18:45', name: 'Wombat ウォンバット', recruiting: true }] },
+  { day: '水曜日', slots: [{ time: '18:00–18:45', name: 'Wombat ウォンバット' }] },
   { day: '金曜日', slots: [{ time: '16:30–17:15', name: 'Bilby ビルビー' }, { time: '17:30–18:15', name: 'Quokka クォッカ' }] },
-  { day: '土曜日', slots: [{ time: '10:15–11:00', name: 'Bilby ビルビー' }, { time: '11:15–12:00', name: 'Wombat ウォンバット', recruiting: true }] },
+  { day: '土曜日', slots: [{ time: '10:15–11:00', name: 'Bilby ビルビー' }, { time: '11:15–12:00', name: 'Wombat ウォンバット' }] },
 ];
 ---
 
@@ -36,12 +34,20 @@ const schedule = [
   <!-- Class cards -->
   <section class="section-cream py-14 md:py-20 px-6">
     <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
-      <div class="skippy-card relative" style="border: 2px solid var(--skippy-magenta);">
-        <span class="absolute -top-3 left-6 rounded-full px-3 py-1 text-xs font-extrabold text-white" style="background: var(--skippy-magenta);">いま募集中 — 各クラス残り3席（{year}年7月現在）</span>
-        <h2 class="text-2xl font-extrabold mb-1 mt-3">Wombat ウォンバット</h2>
-        <p class="text-sm font-bold mb-3" style="color: var(--skippy-magenta);">4〜7歳 ｜ 水 18:00–18:45 ／ 土 11:15–12:00</p>
+      <div class="skippy-card relative md:col-span-2" style="border: 2px solid var(--skippy-magenta);">
+        <span class="absolute -top-3 left-6 rounded-full px-3 py-1 text-xs font-extrabold text-white" style="background: var(--skippy-magenta);">2027年4月開講・体験のお問い合わせ受付中</span>
+        <h2 class="text-2xl font-extrabold mb-1 mt-3">Kookaburra クッカバラ</h2>
+        <p class="text-sm font-bold mb-3" style="color: var(--skippy-magenta);">3〜5歳 ｜ 2027年4月スタート（曜日・時間は決まり次第お知らせします）</p>
         <p class="text-sm leading-relaxed" style="line-height: 1.95;">
-          {year}年4月に入った、一番新しい生徒たち。歌と動きで「話す」を始めたばかりの段階なので、今から入っても、みんなとほぼ同じスタートラインに立てます。
+          2027年4月に始まる、一番新しいクラス。みんなが同じ日にスタートするので、英語がはじめてのお子さんも安心です。体験レッスンは2027年3月に行います。いまはLINEで体験のお問い合わせを受け付けていて、日程が決まったらこちらからご連絡します。
+        </p>
+      </div>
+
+      <div class="skippy-card">
+        <h2 class="text-2xl font-extrabold mb-1">Wombat ウォンバット</h2>
+        <p class="text-sm font-bold mb-3" style="color: var(--skippy-muted);">6〜8歳 ｜ 水 18:00–18:45 ／ 土 11:15–12:00</p>
+        <p class="text-sm leading-relaxed" style="line-height: 1.95;">
+          2026年4月に始まったクラス。歌と動きで「話す」の土台をつくっている段階です。
         </p>
       </div>
 
@@ -87,7 +93,6 @@ const schedule = [
                 <li class="flex flex-col md:flex-row md:items-center gap-1 md:gap-4 text-sm">
                   <span class="font-bold shrink-0" style="min-width: 110px;">{s.time}</span>
                   <span class="font-bold">{s.name}</span>
-                  {s.recruiting && <span class="rounded-full px-2 py-0.5 text-xs font-extrabold text-white w-fit" style="background: var(--skippy-magenta);">募集中</span>}
                 </li>
               ))}
             </ul>
@@ -97,6 +102,9 @@ const schedule = [
       <p class="mt-6 text-sm leading-relaxed text-center" style="color: var(--skippy-muted); line-height: 1.9;">
         各レッスンの前後15分は英語フリータイム。早めに来て、遊んで帰れます。
       </p>
+      <p class="mt-2 text-sm leading-relaxed text-center" style="color: var(--skippy-muted); line-height: 1.9;">
+        2027年4月スタートのクッカバラクラス（3〜5歳）の曜日・時間は、決まり次第ここに載せます。
+      </p>
     </div>
   </section>
 
@@ -105,13 +113,13 @@ const schedule = [
     <div class="max-w-2xl mx-auto text-center">
       <h2 class="text-2xl md:text-3xl font-extrabold mb-4">うちの子はどのクラス？</h2>
       <p class="text-base leading-relaxed mb-8" style="line-height: 2;">
-        4〜7歳なら、募集中のウォンバットクラスへ。それ以外の年齢のお子さんも、まず無料体験でレベルを見て、合うクラスがあるか一緒に確認します。まずはLINEでご相談ください。
+        3〜5歳なら、2027年4月に始まるクッカバラクラスへ。体験レッスンは3月に行います。それ以外の年齢のお子さんも、まず無料体験でレベルを見て、合うクラスがあるか一緒に確認します。まずはLINEでお問い合わせください。
       </p>
       <a href={LINE_OA_URL} target="_blank" rel="noopener noreferrer" class="btn-line">
         <svg width="22" height="22" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M38 20.3C38 13.1 31 7.3 22.4 7.3C13.8 7.3 6.8 13.1 6.8 20.3C6.8 26.7 12.2 32.1 19.7 33.1C20.2 33.2 20.9 33.4 21.1 33.8C21.3 34.2 21.2 34.8 21.1 35.2L20.7 37.4C20.6 37.8 20.3 39 22.4 38.1C24.5 37.2 33.2 31.8 37.1 27.3C38.9 25.3 38 22.5 38 20.3Z" fill="white"/>
         </svg>
-        LINEで相談・体験予約
+        LINEで相談・体験のお問い合わせ
       </a>
     </div>
   </section>
